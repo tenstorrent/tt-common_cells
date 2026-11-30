@@ -289,7 +289,8 @@ end
              "Unsupported LfsrWidth.")
 `OCAH_PULP_ASSERT_INIT(mask_invalid, Masks[LfsrWidth][LfsrWidth-1],
              "LFSR mask is not correct. The MSB must be 1.")
-`OCAH_PULP_ASSERT_INIT(cipherlayers_invalid, (CipherLayers > 0) && (LfsrWidth == 64) || (CipherLayers == 0),
+`OCAH_PULP_ASSERT_INIT(cipherlayers_invalid,
+             (CipherLayers > 0) && (LfsrWidth == 64) || (CipherLayers == 0),
              "Use additional cipher layers only in conjunction with an LFSR width of 64 bit.")
 
   `OCAH_PULP_ASSERT(all_zero, en_i |-> lfsr_d, clk_i, !rst_ni, "Lfsr must not be all-zero.")

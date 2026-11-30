@@ -126,7 +126,8 @@ module cc_stream_to_mem #(
             "Memory response lost!")
     `OCAH_PULP_ASSERT(counter_underflowed, cnt_q == '0 |=> cnt_q != '1, clk_i, !rst_ni,
             "Counter underflowed!")
-    `OCAH_PULP_ASSERT(counter_overflowed, cnt_q == BufDepth |=> cnt_q != BufDepth + 1, clk_i, !rst_ni,
+    `OCAH_PULP_ASSERT(counter_overflowed, cnt_q == BufDepth |=> cnt_q != BufDepth + 1, clk_i,
+            !rst_ni,
             "Counter overflowed!")
   end else begin : gen_no_buf_asserts
     `OCAH_PULP_ASSUME(no_memory_response, mem_req_valid_o & mem_req_ready_i |-> mem_resp_valid_i,

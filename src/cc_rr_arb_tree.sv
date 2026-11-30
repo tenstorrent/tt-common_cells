@@ -280,7 +280,8 @@ module cc_rr_arb_tree #(
     `OCAH_PULP_ASSERT(hot_one, $onehot0(gnt_o), clk_i, !rst_ni || clr_i,
             "Grant signal must be hot1 or zero.")
 
-    `OCAH_PULP_ASSERT(gnt0, |gnt_o |-> gnt_i, clk_i, !rst_ni || clr_i, "Grant out implies grant in.")
+    `OCAH_PULP_ASSERT(gnt0, |gnt_o |-> gnt_i, clk_i, !rst_ni || clr_i,
+                      "Grant out implies grant in.")
 
     `OCAH_PULP_ASSERT(gnt1, req_o |-> gnt_i |-> |gnt_o, clk_i, !rst_ni || clr_i,
             "Req out and grant in implies grant out.")

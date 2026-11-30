@@ -117,7 +117,8 @@ module cc_plru_tree #(
     `OCAH_FFARNC(plru_tree_q, plru_tree_d, clr_i, '0, clk_i, rst_ni)
 
 `ifndef COMMON_CELLS_ASSERTS_OFF
-    `OCAH_PULP_ASSERT_INIT(entries_not_power_of_2, Entries == 2**LogEntries, "Entries must be a power of two")
+    `OCAH_PULP_ASSERT_INIT(entries_not_power_of_2, Entries == 2**LogEntries,
+                           "Entries must be a power of two")
 
     `OCAH_PULP_ASSERT(output_onehot, $onehot0(plru_o), clk_i, !rst_ni,
             "More than one bit set in PLRU output.")

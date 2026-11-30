@@ -225,7 +225,8 @@ module cc_mem_to_banks_detailed #(
 `ifndef COMMON_CELLS_ASSERTS_OFF
 `ifndef SYNTHESIS
   initial begin
-    `OCAH_PULP_ASSUME_I(datawidth_not_power_of_2, DataWidth != 0 && 2**$clog2(DataWidth) == DataWidth,
+    `OCAH_PULP_ASSUME_I(datawidth_not_power_of_2,
+              DataWidth != 0 && 2**$clog2(DataWidth) == DataWidth,
               "Data width must be a power of two!")
     `OCAH_PULP_ASSUME_I(datawidth_not_divisible_by_banks, DataWidth % NumBanks == 0,
               "Data width must be evenly divisible over banks!")

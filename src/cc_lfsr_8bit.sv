@@ -51,7 +51,8 @@ module cc_lfsr_8bit #(
   `OCAH_FFARNC(shift_q, shift_d, clr_i, Seed, clk_i, rst_ni)
 
 `ifndef COMMON_CELLS_ASSERTS_OFF
-  `OCAH_PULP_ASSERT_INIT(width_gt_8, Width <= 8, "Width needs to be less than 8 because of the 8-bit LFSR")
+  `OCAH_PULP_ASSERT_INIT(width_gt_8, Width <= 8,
+                         "Width needs to be less than 8 because of the 8-bit LFSR")
 `endif
 
 endmodule

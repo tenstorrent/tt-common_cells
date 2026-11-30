@@ -154,7 +154,8 @@ module cc_addr_decode_dync #(
   always @(addr_map_i or config_ongoing_i) begin : proc_check_addr_map
     if (!$isunknown(addr_map_i) && ~config_ongoing_i) begin
       for (int unsigned i = 0; i < NoRules; i++) begin
-        `OCAH_PULP_ASSUME_I(check_start, Napot || addr_map_i[i].start_addr < addr_map_i[i].end_addr ||
+        `OCAH_PULP_ASSUME_I(check_start,
+          Napot || addr_map_i[i].start_addr < addr_map_i[i].end_addr ||
           addr_map_i[i].end_addr == '0,
           $sformatf("This rule has a higher start than end address!!!\n\
               Violating rule %d.\n\

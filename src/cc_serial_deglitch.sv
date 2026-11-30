@@ -55,7 +55,8 @@ module cc_serial_deglitch #(
     `OCAH_FFARNC(q_o, q_d, clr_i, 1'b0, clk_i, rst_ni)
 
 `ifndef COMMON_CELLS_ASSERTS_OFF
-    `OCAH_PULP_ASSERT_INIT(ThresholdGtZero, Threshold >= 1, "cc_serial_deglitch: Threshold must be >= 1")
+    `OCAH_PULP_ASSERT_INIT(ThresholdGtZero, Threshold >= 1,
+                           "cc_serial_deglitch: Threshold must be >= 1")
 `endif
 
 endmodule
